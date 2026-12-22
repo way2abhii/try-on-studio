@@ -1,0 +1,418 @@
+[
+  {
+    "id": "blue-oxford",
+    "name": "Blue Oxford Shirt",
+    "price_inr": 1299,
+    "color": "#2f5fb3",
+    "fabric": "100% cotton, woven, no stretch",
+    "sizes": {
+      "S": {
+        "chest_cm": 100,
+        "shoulder_cm": 43
+      },
+      "M": {
+        "chest_cm": 106,
+        "shoulder_cm": 45
+      },
+      "L": {
+        "chest_cm": 112,
+        "shoulder_cm": 47
+      },
+      "XL": {
+        "chest_cm": 118,
+        "shoulder_cm": 49
+      },
+      "XXL": {
+        "chest_cm": 124,
+        "shoulder_cm": 51
+      }
+    },
+    "style": "shirt",
+    "category": "shirts",
+    "tryon": true
+  },
+  {
+    "id": "olive-overshirt",
+    "name": "Olive Overshirt",
+    "price_inr": 1799,
+    "color": "#5d6b3a",
+    "fabric": "Cotton twill, relaxed cut",
+    "sizes": {
+      "S": {
+        "chest_cm": 106,
+        "shoulder_cm": 45
+      },
+      "M": {
+        "chest_cm": 112,
+        "shoulder_cm": 47
+      },
+      "L": {
+        "chest_cm": 118,
+        "shoulder_cm": 49
+      },
+      "XL": {
+        "chest_cm": 124,
+        "shoulder_cm": 51
+      },
+      "XXL": {
+        "chest_cm": 130,
+        "shoulder_cm": 53
+      }
+    },
+    "style": "shirt",
+    "category": "jackets",
+    "tryon": true
+  },
+  {
+    "id": "black-tee",
+    "name": "Everyday Black Tee",
+    "price_inr": 699,
+    "color": "#26262a",
+    "fabric": "Cotton jersey",
+    "style": "tee",
+    "sizes": {
+      "S": {
+        "chest_cm": 100,
+        "shoulder_cm": 43
+      },
+      "M": {
+        "chest_cm": 106,
+        "shoulder_cm": 45
+      },
+      "L": {
+        "chest_cm": 112,
+        "shoulder_cm": 47
+      },
+      "XL": {
+        "chest_cm": 118,
+        "shoulder_cm": 49
+      },
+      "XXL": {
+        "chest_cm": 124,
+        "shoulder_cm": 51
+      }
+    },
+    "category": "t-shirts",
+    "tryon": true
+  },
+  {
+    "id": "rust-tee",
+    "name": "Rust Crew Tee",
+    "price_inr": 749,
+    "color": "#a8502f",
+    "fabric": "Cotton jersey",
+    "style": "tee",
+    "sizes": {
+      "S": {
+        "chest_cm": 100,
+        "shoulder_cm": 43
+      },
+      "M": {
+        "chest_cm": 106,
+        "shoulder_cm": 45
+      },
+      "L": {
+        "chest_cm": 112,
+        "shoulder_cm": 47
+      },
+      "XL": {
+        "chest_cm": 118,
+        "shoulder_cm": 49
+      },
+      "XXL": {
+        "chest_cm": 124,
+        "shoulder_cm": 51
+      }
+    },
+    "category": "t-shirts",
+    "tryon": true
+  },
+  {
+    "id": "maroon-shirt",
+    "name": "Maroon Casual Shirt",
+    "price_inr": 1399,
+    "color": "#7a2634",
+    "fabric": "Cotton poplin",
+    "style": "shirt",
+    "sizes": {
+      "S": {
+        "chest_cm": 100,
+        "shoulder_cm": 43
+      },
+      "M": {
+        "chest_cm": 106,
+        "shoulder_cm": 45
+      },
+      "L": {
+        "chest_cm": 112,
+        "shoulder_cm": 47
+      },
+      "XL": {
+        "chest_cm": 118,
+        "shoulder_cm": 49
+      },
+      "XXL": {
+        "chest_cm": 124,
+        "shoulder_cm": 51
+      }
+    },
+    "category": "shirts",
+    "tryon": true
+  },
+  {
+    "id": "slate-overshirt",
+    "name": "Slate Overshirt",
+    "price_inr": 1899,
+    "color": "#55636f",
+    "fabric": "Brushed cotton, relaxed cut",
+    "style": "shirt",
+    "sizes": {
+      "S": {
+        "chest_cm": 106,
+        "shoulder_cm": 45
+      },
+      "M": {
+        "chest_cm": 112,
+        "shoulder_cm": 47
+      },
+      "L": {
+        "chest_cm": 118,
+        "shoulder_cm": 49
+      },
+      "XL": {
+        "chest_cm": 124,
+        "shoulder_cm": 51
+      },
+      "XXL": {
+        "chest_cm": 130,
+        "shoulder_cm": 53
+      }
+    },
+    "category": "jackets",
+    "tryon": true
+  },
+  {
+    "id": "check-blue",
+    "name": "Blue & Black Check Shirt",
+    "price_inr": 1499,
+    "category": "shirts",
+    "image": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/thumbnail.webp",
+    "fabric": "Sample listing from DummyJSON",
+    "sizes": {
+      "S": {
+        "chest_cm": 100,
+        "shoulder_cm": 43
+      },
+      "M": {
+        "chest_cm": 106,
+        "shoulder_cm": 45
+      },
+      "L": {
+        "chest_cm": 112,
+        "shoulder_cm": 47
+      },
+      "XL": {
+        "chest_cm": 118,
+        "shoulder_cm": 49
+      },
+      "XXL": {
+        "chest_cm": 124,
+        "shoulder_cm": 51
+      }
+    },
+    "tryon": true,
+    "color": "#2e4a7d",
+    "style": "shirt"
+  },
+  {
+    "id": "plaid",
+    "name": "Plaid Shirt",
+    "price_inr": 1399,
+    "category": "shirts",
+    "image": "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/thumbnail.webp",
+    "fabric": "Sample listing from DummyJSON",
+    "sizes": {
+      "S": {
+        "chest_cm": 100,
+        "shoulder_cm": 43
+      },
+      "M": {
+        "chest_cm": 106,
+        "shoulder_cm": 45
+      },
+      "L": {
+        "chest_cm": 112,
+        "shoulder_cm": 47
+      },
+      "XL": {
+        "chest_cm": 118,
+        "shoulder_cm": 49
+      },
+      "XXL": {
+        "chest_cm": 124,
+        "shoulder_cm": 51
+      }
+    },
+    "tryon": true,
+    "color": "#8a8a8a",
+    "style": "shirt"
+  },
+  {
+    "id": "short-sleeve",
+    "name": "Short Sleeve Shirt",
+    "price_inr": 999,
+    "category": "shirts",
+    "image": "https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/thumbnail.webp",
+    "fabric": "Sample listing from DummyJSON",
+    "sizes": {
+      "S": {
+        "chest_cm": 100,
+        "shoulder_cm": 43
+      },
+      "M": {
+        "chest_cm": 106,
+        "shoulder_cm": 45
+      },
+      "L": {
+        "chest_cm": 112,
+        "shoulder_cm": 47
+      },
+      "XL": {
+        "chest_cm": 118,
+        "shoulder_cm": 49
+      },
+      "XXL": {
+        "chest_cm": 124,
+        "shoulder_cm": 51
+      }
+    },
+    "tryon": true,
+    "color": "#8a8a8a",
+    "style": "tee"
+  },
+  {
+    "id": "men-check",
+    "name": "Check Shirt",
+    "price_inr": 1199,
+    "category": "shirts",
+    "image": "https://cdn.dummyjson.com/product-images/mens-shirts/men-check-shirt/thumbnail.webp",
+    "fabric": "Sample listing from DummyJSON",
+    "sizes": {
+      "S": {
+        "chest_cm": 100,
+        "shoulder_cm": 43
+      },
+      "M": {
+        "chest_cm": 106,
+        "shoulder_cm": 45
+      },
+      "L": {
+        "chest_cm": 112,
+        "shoulder_cm": 47
+      },
+      "XL": {
+        "chest_cm": 118,
+        "shoulder_cm": 49
+      },
+      "XXL": {
+        "chest_cm": 124,
+        "shoulder_cm": 51
+      }
+    },
+    "tryon": true,
+    "color": "#8a8a8a",
+    "style": "shirt"
+  },
+  {
+    "id": "gray-dress",
+    "name": "Gray Dress",
+    "price_inr": 1899,
+    "category": "dresses",
+    "image": "https://cdn.dummyjson.com/product-images/tops/gray-dress/thumbnail.webp",
+    "fabric": "Sample listing from DummyJSON",
+    "sizes": {
+      "S": {},
+      "M": {},
+      "L": {},
+      "XL": {}
+    },
+    "tryon": false
+  },
+  {
+    "id": "tartan-dress",
+    "name": "Tartan Dress",
+    "price_inr": 2199,
+    "category": "dresses",
+    "image": "https://cdn.dummyjson.com/product-images/tops/tartan-dress/thumbnail.webp",
+    "fabric": "Sample listing from DummyJSON",
+    "sizes": {
+      "S": {},
+      "M": {},
+      "L": {},
+      "XL": {}
+    },
+    "tryon": false
+  },
+  {
+    "id": "black-gown",
+    "name": "Black Gown",
+    "price_inr": 4999,
+    "category": "dresses",
+    "image": "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/thumbnail.webp",
+    "fabric": "Sample listing from DummyJSON",
+    "sizes": {
+      "S": {},
+      "M": {},
+      "L": {},
+      "XL": {}
+    },
+    "tryon": false
+  },
+  {
+    "id": "pea-dress",
+    "name": "Pea Dress",
+    "price_inr": 2499,
+    "category": "dresses",
+    "image": "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/thumbnail.webp",
+    "fabric": "Sample listing from DummyJSON",
+    "sizes": {
+      "S": {},
+      "M": {},
+      "L": {},
+      "XL": {}
+    },
+    "tryon": false
+  },
+  {
+    "id": "sneaker-a",
+    "name": "Off White & Red Sneakers",
+    "price_inr": 2999,
+    "category": "shoes",
+    "image": "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-&-red/thumbnail.webp",
+    "fabric": "Sample listing from DummyJSON",
+    "sizes": {
+      "UK 6": {},
+      "UK 7": {},
+      "UK 8": {},
+      "UK 9": {},
+      "UK 10": {}
+    },
+    "tryon": false
+  },
+  {
+    "id": "sneaker-b",
+    "name": "Off White Red Sneakers",
+    "price_inr": 2799,
+    "category": "shoes",
+    "image": "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-red/thumbnail.webp",
+    "fabric": "Sample listing from DummyJSON",
+    "sizes": {
+      "UK 6": {},
+      "UK 7": {},
+      "UK 8": {},
+      "UK 9": {},
+      "UK 10": {}
+    },
+    "tryon": false
+  }
+]

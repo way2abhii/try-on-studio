@@ -1,0 +1,10 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+python-dotenv>=1.0
+pytest>=8.0
+# AI try-on: check images (MIT-CMU), accept uploads (Apache-2.0),
+# talk to Gradio apps such as Hugging Face Spaces (Apache-2.0).
+pillow>=10.4
+python-multipart>=0.0.9
+gradio_client>=1.3

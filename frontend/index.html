@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loom &amp; Lane (demo store)</title>
+  <meta name="description" content="A demo clothing store with AI virtual try-on and a live camera preview.">
+  <!-- Connect early to the servers that host body tracking. -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://storage.googleapis.com" crossorigin>
+  <!-- Free fonts (SIL Open Font License). The page still works without them. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Small icons, drawn once and reused with <use href="#name">. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4V8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14v10H10l-4 4v-4H5V5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 15 15 3l6 6L9 21l-6-6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m7 11 2 2m1-5 2 2m1-5 2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M19 15.5c.2 1.4.9 2.1 2.3 2.3-1.4.2-2.1.9-2.3 2.3-.2-1.4-.9-2.1-2.3-2.3 1.4-.2 2.1-.9 2.3-2.3Z" fill="currentColor"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
+  </svg>
+
+  <div class="promo">Demo store: no real orders or payments. AI try-on sends your photo to an AI service only when you press Generate.</div>
+  <header class="site-header">
+    <a class="logo" href="#/">Loom <i>&amp;</i> Lane</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="#/" data-page="">All</a><a href="#/shirts" data-page="shirts">Shirts</a><a href="#/t-shirts" data-page="t-shirts">T-shirts</a><a href="#/jackets" data-page="jackets">Jackets</a><a href="#/dresses" data-page="dresses">Dresses</a><a href="#/shoes" data-page="shoes">Shoes</a>
+    </nav>
+    <button id="bag-button" class="icon-button" aria-label="Open bag">
+      <svg class="icon"><use href="#i-bag"/></svg>
+      <span id="bag-count" class="count" hidden>0</span>
+    </button>
+  </header>
+
+  <main>
+    <section id="home">
+      <div class="hero" id="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Virtual fitting room</p>
+          <h1>Try it on before it ships.</h1>
+          <p class="lead">Add a photo of yourself, pick a top or a dress, and an AI model makes a new photo of you wearing it. Want a quick look first? The live camera preview draws the garment on you as you move.</p>
+          <div class="hero-actions">
+            <button id="hero-ai" class="primary"><svg class="icon"><use href="#i-spark"/></svg>Try on with AI</button>
+            <button id="hero-try" class="secondary"><svg class="icon"><use href="#i-camera"/></svg>Live preview</button>
+          </div>
+          <button id="hero-browse" class="text-link">Browse the collection<svg class="icon"><use href="#i-arrow"/></svg></button>
+          <ul class="trust">
+            <li><svg class="icon"><use href="#i-shield"/></svg>Photos are sent only when you press Generate, and deleted right after</li>
+            <li><svg class="icon"><use href="#i-ruler"/></svg>Sizes from real measurements, never guessed</li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="viewfinder">
+            <div id="hero-picture"></div>
+            <span class="chip live"><span class="dot"></span>Live preview</span>
+            <span class="chip size-chip">Size M · Regular fit</span>
+            <span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          </div>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li><span>1</span><div><strong>Pick a style</strong><p>Anything marked "AI try-on".</p></div></li>
+        <li><span>2</span><div><strong>Add your photo</strong><p>Take one with the camera or upload one.</p></div></li>
+        <li><span>3</span><div><strong>Generate and compare</strong><p>Slide between before and after.</p></div></li>
+      </ol>
+
+      <div class="section-head" id="collection">
+        <div>
+          <h2 id="collection-title">The collection</h2>
+          <p id="collection-count" class="muted"></p>
+        </div>
+        <div class="chips" id="chips" role="navigation" aria-label="Filter by category">
+          <a href="#/" data-page="">All</a><a href="#/shirts" data-page="shirts">Shirts</a><a href="#/t-shirts" data-page="t-shirts">T-shirts</a><a href="#/jackets" data-page="jackets">Jackets</a><a href="#/dresses" data-page="dresses">Dresses</a><a href="#/shoes" data-page="shoes">Shoes</a>
+        </div>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <section id="detail" hidden>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Shop</a><span>/</span><a id="crumb-category" href="#/"></a><span>/</span><span id="crumb-name"></span></nav>
+      <div class="product">
+        <div class="gallery">
+          <div class="picture" id="picture"></div>
+          <button class="try try-hero"><svg class="icon"><use href="#i-camera"/></svg>Try this on live <span class="tag">drawn preview</span></button>
+        </div>
+        <div class="info">
+          <p class="eyebrow" id="category-label"></p>
+          <h1 id="name"></h1>
+          <p id="price" class="price"></p>
+          <p id="fabric" class="muted"></p>
+
+          <div class="size-head">
+            <h2>Size</h2>
+            <span id="size-hint" class="muted small"></span>
+          </div>
+          <div id="sizes" class="sizes" role="group" aria-label="Size"></div>
+          <div class="buy">
+            <button id="add" class="primary">Add to bag</button>
+          </div>
+          <div class="ai-box" id="ai-box">
+            <div>
+              <p class="ai-title"><svg class="icon"><use href="#i-spark"/></svg>See it on you with AI</p>
+              <p class="muted small">An AI model makes a new photo of you wearing this. It takes a minute or two.</p>
+            </div>
+            <button id="ai-open" class="secondary">Try on with AI</button>
+          </div>
+          <p class="tryon-note" id="tryon-note"><svg class="icon"><use href="#i-shield"/></svg>The live preview is a drawing made in your browser. Nothing is recorded or uploaded.</p>
+
+          <form id="size-form" class="panel">
+            <div class="panel-head">
+              <h2><svg class="icon"><use href="#i-ruler"/></svg>Find my size</h2>
+              <p class="muted small">Measure around the fullest part of your chest.</p>
+            </div>
+            <div class="fields">
+              <label>Chest (cm) <input id="chest" type="number" min="60" max="170" step="0.5" placeholder="e.g. 96" required></label>
+              <label>Shoulder (cm, optional) <input id="shoulder" type="number" min="30" max="65" step="0.5" placeholder="e.g. 44"></label>
+              <label class="wide">Preferred fit
+                <select id="fit"><option>slim</option><option selected>regular</option><option>loose</option></select>
+              </label>
+            </div>
+            <button type="submit" class="secondary">Recommend my size</button>
+            <p id="size-result" class="result" role="status"></p>
+          </form>
+
+          <ul class="details">
+            <li><strong>Fabric</strong><span id="fabric-detail"></span></li>
+            <li><strong>Sizes</strong><span id="size-list"></span></li>
+            <li><strong>Delivery</strong><span>Demo store: nothing is shipped.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="logo" href="#/">Loom <i>&amp;</i> Lane</a>
+      <p class="muted small">A demo store for learning. Prices, sizes and size charts are made up.<br>Some sample photos come from DummyJSON and are for practice only.</p>
+    </div>
+    <p class="muted small">The live preview is a drawing. AI try-on photos are generated by an AI model and can get details wrong. Neither proves fit.</p>
+  </footer>
+
+  <dialog id="fitting" class="fitting" aria-labelledby="fitting-title">
+    <div class="fit-top">
+      <div class="fit-heading">
+        <span class="chip live"><span class="dot"></span>Live preview · drawing, not AI</span>
+        <strong id="fitting-title"></strong>
+      </div>
+      <button id="close" class="icon-button on-dark" aria-label="Close fitting room"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="fit-stage">
+      <div class="view" id="view">
+        <video id="video" playsinline muted hidden></video>
+        <canvas id="canvas" width="1280" height="720"></canvas>
+        <div class="guide" id="guide" hidden>
+          <svg viewBox="0 0 200 220" aria-hidden="true"><path d="M100 18c17 0 29 13 29 30s-12 31-29 31-29-14-29-31 12-30 29-30Zm-58 92c8-16 28-24 58-24s50 8 58 24l12 110H30l12-110Z" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 7"/></svg>
+        </div>
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p id="loading-text">Starting camera...</p>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </div>
+    <div class="fit-bar">
+      <div class="fit-sizes" id="fit-sizes" role="group" aria-label="Size"></div>
+      <div class="fit-actions">
+        <button id="snap" class="ghost-dark"><svg class="icon"><use href="#i-shot"/></svg>Take photo</button>
+        <button id="fit-ai" class="ghost-dark" title="Takes one photo without the drawing and opens the AI studio"><svg class="icon"><use href="#i-spark"/></svg>Make an AI photo</button>
+        <button id="fit-add" class="light">Add to bag</button>
+      </div>
+    </div>
+    <p class="fit-note"><span id="stand-in" hidden>The preview shows a plain stand-in in this colour, not the printed design. </span>Drawn preview: it does not prove fit. Camera video never leaves this device. "Make an AI photo" takes one still photo; it is only sent if you then press Generate.</p>
+    <div class="snapshot" id="snapshot" hidden>
+      <img id="snap-image" alt="Your try-on photo">
+      <div class="snapshot-actions">
+        <a id="snap-save" class="button light" download="loom-and-lane-try-on.png">Save photo</a>
+        <button id="snap-close" class="ghost-dark">Back to camera</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="studio" class="studio" aria-labelledby="studio-title">
+    <div class="fit-top">
+      <div class="fit-heading">
+        <span class="chip ai"><svg class="icon"><use href="#i-spark"/></svg>AI try-on</span>
+        <strong id="studio-title">AI try-on studio</strong>
+        <span id="studio-state" class="state-pill" data-phase="waiting"></span>
+      </div>
+      <button id="studio-close" class="icon-button on-dark" aria-label="Close AI studio"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="studio-body">
+      <section class="studio-stage" aria-label="Result">
+        <div class="stage-frame">
+          <div class="pane pane-empty" id="pane-empty">
+            <svg class="big-icon" aria-hidden="true"><use href="#i-spark"/></svg>
+            <h2>See it on you, made by AI</h2>
+            <p>Add a photo of yourself and choose a garment. An AI model then makes a <strong>new photo</strong> of you wearing it: not a drawing laid on top.</p>
+            <ol class="mini-steps"><li>Your photo</li><li>A garment</li><li>Generate</li></ol>
+          </div>
+          <div class="pane pane-camera" id="pane-camera" hidden>
+            <div class="view">
+              <video id="studio-video" playsinline muted hidden></video>
+              <canvas id="studio-canvas" width="1280" height="720"></canvas>
+              <p id="cam-status" class="status" role="status"></p>
+              <div class="countdown" id="countdown" hidden></div>
+              <div class="loading" id="cam-message">
+                <div class="spinner"></div>
+                <p id="cam-message-text">Starting camera...</p>
+                <button id="cam-upload" class="light" hidden><svg class="icon"><use href="#i-upload"/></svg>Upload a photo instead</button>
+              </div>
+            </div>
+            <div class="cam-actions">
+              <button id="cam-shoot" class="light"><svg class="icon"><use href="#i-shot"/></svg>Take photo in 3 s</button>
+              <button id="cam-cancel" class="ghost-dark">Cancel</button>
+            </div>
+            <p class="cam-note">Stand back so your head, shoulders and hips are in view. Only the one photo is kept, in this tab. Nothing is sent until you press Generate.</p>
+          </div>
+          <div class="pane pane-photo" id="pane-photo" hidden>
+            <figure class="photo-frame"><img id="stage-person" alt="Your photo"><figcaption class="chip">Your photo</figcaption></figure>
+          </div>
+          <div class="pane pane-working" id="pane-working" hidden>
+            <figure class="photo-frame working-frame"><img id="working-person" alt=""><div class="scan" aria-hidden="true"></div></figure>
+            <div class="work-card" role="status" aria-live="polite">
+              <strong id="work-stage"></strong>
+              <div class="work-bar indeterminate" id="work-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+              <p id="work-model" class="small"></p>
+              <p id="work-detail" class="small"></p>
+              <p id="work-time" class="small"></p>
+              <button id="work-cancel" class="ghost-dark">Cancel</button>
+            </div>
+          </div>
+          <div class="pane pane-result" id="pane-result" hidden>
+            <div class="compare" id="compare">
+              <img id="cmp-before" alt="Your photo before">
+              <div class="cmp-after"><img id="cmp-after-img" alt="AI result"></div>
+              <div class="cmp-handle" aria-hidden="true"><span></span></div>
+              <input type="range" id="cmp-range" min="0" max="100" value="50" aria-label="Slide to compare your photo with the AI result">
+              <span class="chip cmp-label before">Before</span>
+              <span class="chip ai cmp-label after"><svg class="icon"><use href="#i-spark"/></svg>AI generated</span>
+            </div>
+          </div>
+          <div class="pane pane-failed" id="pane-failed" hidden>
+            <div class="fail-card" role="alert">
+              <strong>Could not make the photo</strong>
+              <p id="fail-message"></p>
+              <div class="fail-actions">
+                <button id="fail-retry" class="light">Try again</button>
+                <button id="fail-change" class="ghost-dark">Choose another AI model</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-bar" id="result-bar" hidden>
+          <a id="result-download" class="button light"><svg class="icon"><use href="#i-download"/></svg>Download</a>
+          <button id="result-again" class="ghost-dark">Generate again</button>
+          <button id="result-other" class="ghost-dark">Try another garment</button>
+          <button id="result-side" class="ghost-dark" aria-pressed="false">Side by side</button>
+        </div>
+        <p class="stage-note" id="stage-note" role="status"></p>
+        <div class="recent" id="recent" hidden>
+          <span class="small">Recent results (this tab only)</span>
+          <div id="recent-list"></div>
+        </div>
+      </section>
+
+      <aside class="studio-panel">
+        <section class="step-card">
+          <div class="step-head"><span class="num">1</span><h3>Your photo</h3></div>
+          <div class="person-preview" id="person-preview"><p class="muted small">Face the camera with your arms a little away from your body, in good light.</p></div>
+          <div class="step-actions">
+            <button id="person-camera" class="secondary small-button"><svg class="icon"><use href="#i-camera"/></svg><span>Use camera</span></button>
+            <label class="button secondary small-button file-button"><svg class="icon"><use href="#i-upload"/></svg><span id="person-upload-text">Upload photo</span><input id="person-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          </div>
+        </section>
+
+        <section class="step-card">
+          <div class="step-head"><span class="num">2</span><h3>Garment</h3></div>
+          <div class="garment-row">
+            <div class="garment-preview" id="garment-preview"></div>
+            <div class="garment-fields">
+              <label>From the shop <select id="garment-product"></select></label>
+              <label class="button secondary small-button file-button"><svg class="icon"><use href="#i-upload"/></svg>Upload a garment photo<input id="garment-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            </div>
+          </div>
+          <p id="garment-note" class="small muted"></p>
+          <div class="fields">
+            <label>Type <select id="garment-category"><option value="tops">Top</option><option value="bottoms">Bottoms</option><option value="one-pieces">Dress or one-piece</option></select></label>
+            <label>The photo shows <select id="garment-photo-type"><option value="flat-lay">Garment only</option><option value="model">Worn by someone</option></select></label>
+          </div>
+        </section>
+
+        <section class="step-card">
+          <div class="step-head"><span class="num">3</span><h3>Generate</h3></div>
+          <label>AI model <select id="provider"></select></label>
+          <p id="provider-info" class="provider-info small"></p>
+          <label class="consent" id="consent-row"><input type="checkbox" id="consent"><span id="consent-text"></span></label>
+          <button id="generate" class="primary generate"><svg class="icon"><use href="#i-spark"/></svg><span id="generate-text">Generate AI try-on</span></button>
+          <p id="generate-hint" class="small muted"></p>
+        </section>
+
+        <p class="privacy small muted"><svg class="icon"><use href="#i-shield"/></svg><span>Photos are sent only when you press Generate, only to the place named above. The shop's server deletes your uploads as soon as the AI answers, and its copy of the result once this tab has it. Results stay only in this tab. We never train AI on your photos. <button id="studio-clear" class="text-link">Clear my photos now</button></span></p>
+      </aside>
+    </div>
+  </dialog>
+
+  <dialog id="bag" class="drawer" aria-labelledby="bag-title">
+    <div class="drawer-head">
+      <h2 id="bag-title">Your bag</h2>
+      <button id="bag-close" class="icon-button" aria-label="Close bag"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <ul id="bag-items" class="bag-items"></ul>
+    <div class="drawer-foot">
+      <div class="total"><span>Total</span><strong id="bag-total"></strong></div>
+      <button class="primary" disabled>Checkout is off in this demo</button>
+    </div>
+  </dialog>
+
+  <button id="chat-toggle" class="chat-fab" hidden><svg class="icon"><use href="#i-chat"/></svg>Ask about this item</button>
+  <div id="chat" class="chat" hidden>
+    <div class="chat-head">
+      <div><strong>Shopping assistant</strong><p class="muted small">Sizes come from the size chart, never guessed.</p></div>
+      <button id="chat-close" class="icon-button" aria-label="Close assistant"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="log" aria-live="polite"></div>
+    <div class="suggestions" id="suggestions">
+      <button type="button">Chest 96 cm, regular fit</button>
+      <button type="button">Try it on</button>
+      <button type="button">Tell me about it</button>
+    </div>
+    <form id="chat-form">
+      <input id="message" placeholder="e.g. chest 96 cm, regular" maxlength="500" required aria-label="Message">
+      <button type="submit" class="primary">Send</button>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

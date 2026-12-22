@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+tests/ui/node_modules/
+tests/ui/out/
+docs/evaluation/inputs/

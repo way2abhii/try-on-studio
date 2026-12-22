@@ -1,0 +1,11 @@
+{
+  "name": "tryon-studio-ui-test",
+  "private": true,
+  "description": "Browser test of the AI try-on studio with a stand-in model.",
+  "scripts": {
+    "test": "node studio_flow.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}
